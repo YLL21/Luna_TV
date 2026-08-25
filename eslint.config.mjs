@@ -1,5 +1,6 @@
-import next from 'eslint-config-next';
 import prettier from 'eslint-config-prettier';
+// eslint-config-next@16 原生导出 flat config 数组，不能再用 FlatCompat 按旧格式加载
+import nextCoreWebVitals from 'eslint-config-next/core-web-vitals';
 import simpleImportSort from 'eslint-plugin-simple-import-sort';
 import unusedImports from 'eslint-plugin-unused-imports';
 
@@ -7,7 +8,7 @@ export default [
   {
     ignores: ['public/sw.js', 'public/workbox-*.js', 'node_modules/**', '.next/**'],
   },
-  ...next,
+  ...nextCoreWebVitals,
   prettier,
   {
     files: ['**/*.{js,jsx,ts,tsx}'],
