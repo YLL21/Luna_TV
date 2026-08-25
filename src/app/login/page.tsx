@@ -7,8 +7,6 @@ import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Suspense, useEffect, useState } from 'react';
 
-import { AuthVersionDisplay } from '@/components/AuthVersionDisplay';
-
 import { AuthIntroShell, LoginIntroConfig } from '@/components/AuthIntroShell';
 import { useSite } from '@/components/SiteProvider';
 import { ThemeToggle } from '@/components/ThemeToggle';
@@ -395,9 +393,6 @@ function LoginPageClient() {
         )}
       </div>
       </AuthIntroShell>
-
-      {/* 版本信息显示 */}
-      <AuthVersionDisplay />
     </div>
   );
 }
