@@ -26,18 +26,31 @@
     'Inter', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
     'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
 
-  /* Primary Colors */
-  --color-primary-50: #f0f9ff;
-  --color-primary-100: #e0f2fe;
-  --color-primary-200: #bae6fd;
-  --color-primary-300: #7dd3fc;
-  --color-primary-400: #38bdf8;
-  --color-primary-500: #0ea5e9;
-  --color-primary-600: #0284c7;
-  --color-primary-700: #0369a1;
-  --color-primary-800: #075985;
-  --color-primary-900: #0c4a6e;
+  /* Primary Colors - 品牌蓝（对齐登录页 #3BB0FE） */
+  --color-primary-50: #eaf6ff;
+  --color-primary-100: #d0edfe;
+  --color-primary-200: #a1dbfd;
+  --color-primary-300: #6dc6fd;
+  --color-primary-400: #4fb5fe;
+  --color-primary-500: #3bb0fe;
+  --color-primary-600: #1e96e4;
+  --color-primary-700: #1579bc;
+  --color-primary-800: #125f94;
+  --color-primary-900: #0f4a73;
   --color-dark: #222222;
+
+  /* blue-* 全量映射为品牌蓝色阶（视觉向登录页靠拢） */
+  --color-blue-50: #eaf6ff;
+  --color-blue-100: #d0edfe;
+  --color-blue-200: #a1dbfd;
+  --color-blue-300: #6dc6fd;
+  --color-blue-400: #4fb5fe;
+  --color-blue-500: #3bb0fe;
+  --color-blue-600: #1e96e4;
+  --color-blue-700: #1579bc;
+  --color-blue-800: #125f94;
+  --color-blue-900: #0f4a73;
+  --color-blue-950: #0a3252;
 
   /* 修复 Tailwind 4 亮色模式下灰色过淡的问题，恢复高对比度灰色 */
   --color-gray-50: #f9fafb;
@@ -52,14 +65,14 @@
   --color-gray-900: #111827;
   --color-gray-950: #030712;
 
-  /* 扁平化：圆角统一收敛到 ≤6px (rounded-md) */
-  --radius-sm: 0.125rem;   /* 2px */
-  --radius: 0.25rem;       /* 4px */
-  --radius-md: 0.375rem;   /* 6px — 允许的最大圆角 */
-  --radius-lg: 0.375rem;   /* 8px → 6px */
-  --radius-xl: 0.375rem;   /* 12px → 6px */
-  --radius-2xl: 0.375rem;  /* 16px → 6px */
-  --radius-3xl: 0.375rem;  /* 24px → 6px */
+  /* 圆角策略对齐登录页：控件 5-6px，卡片 10-12px */
+  --radius-sm: 0.1875rem; /* 3px */
+  --radius: 0.25rem; /* 4px */
+  --radius-md: 0.3125rem; /* 5px — 控件（输入框/按钮）圆角，同登录页 */
+  --radius-lg: 0.375rem; /* 6px */
+  --radius-xl: 0.625rem; /* 10px — 卡片圆角，同登录页 */
+  --radius-2xl: 0.75rem; /* 12px */
+  --radius-3xl: 0.875rem; /* 14px */
 }
 
 @layer utilities {
@@ -134,8 +147,14 @@ body {
 }
 
 html:not(.dark) body {
-  /* 扁平化/苹果化：纯色背景，移除高对比度渐变 */
-  background: #f5f5f7;
+  /* 对齐登录页卡片底色 #F9F9FB：浅灰蓝纯色背景 */
+  background: #f9f9fb;
+  background-attachment: fixed;
+}
+
+html.dark body {
+  /* 对齐登录页深蓝黑渐变氛围底 */
+  background: linear-gradient(to bottom right, #0d1b2a, #10233a 45%, #050a14);
   background-attachment: fixed;
 }
 
@@ -154,7 +173,7 @@ html:not(.dark) body {
   }
 
   /* 任意值阴影 shadow-[...]（含 hover:/dark: 变体）一并归零 */
-  [class*="shadow-["] {
+  [class*='shadow-['] {
     box-shadow: none !important;
   }
 }
@@ -345,7 +364,9 @@ div[data-media-provider] video {
     opacity: 0;
     pointer-events: none;
     visibility: hidden;
-    transition: opacity 0.15s ease 0.3s, visibility 0s ease 0.45s; /* 0.3s隐藏延迟 */
+    transition:
+      opacity 0.15s ease 0.3s,
+      visibility 0s ease 0.45s; /* 0.3s隐藏延迟 */
   }
 
   /* 面板内部元素在显示时可交互 */
@@ -354,7 +375,7 @@ div[data-media-provider] video {
   }
 
   /* 防止进度条拖拽时弹窗干扰 */
-  .artplayer[data-dragging="true"] .artplayer-plugin-danmuku .apd-config-panel {
+  .artplayer[data-dragging='true'] .artplayer-plugin-danmuku .apd-config-panel {
     opacity: 0 !important;
     pointer-events: none !important;
     visibility: hidden !important;
@@ -470,15 +491,15 @@ html:not(.dark) .hover\:bg-slate-50:hover {
 
   /* 处理带有透明度的背景色 + backdrop-blur组合 */
   /* 例如: bg-white/80 backdrop-blur */
-  [class*="bg-white/"] {
+  [class*='bg-white/'] {
     background-color: rgba(255, 255, 255, 0.95) !important;
   }
 
-  [class*="bg-zinc-"][class*="/"] {
+  [class*='bg-zinc-'][class*='/'] {
     background-color: rgba(24, 24, 27, 0.95) !important;
   }
 
-  [class*="bg-gray-"][class*="/"] {
+  [class*='bg-gray-'][class*='/'] {
     background-color: rgba(31, 41, 55, 0.95) !important;
   }
 

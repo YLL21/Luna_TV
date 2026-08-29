@@ -8,8 +8,12 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 
 import { ClientCache } from '@/lib/client-cache';
+import PageContainer from '@/components/PageContainer';
 import PageLayout from '@/components/PageLayout';
-import type { DoubanItem, SearchResult as GlobalSearchResult } from '@/lib/types';
+import type {
+  DoubanItem,
+  SearchResult as GlobalSearchResult,
+} from '@/lib/types';
 
 type Source = { key: string; name: string; api: string };
 type Category = { type_id: string | number; type_name: string };
@@ -58,7 +62,8 @@ export default function SourceBrowserPage() {
   // Read primary state from URL
   const sourceFromUrl = searchParams.get('source') || '';
   const categoryFromUrl = searchParams.get('category') || '';
-  const modeFromUrl = (searchParams.get('mode') as 'category' | 'search') || 'category';
+  const modeFromUrl =
+    (searchParams.get('mode') as 'category' | 'search') || 'category';
   const queryFromUrl = searchParams.get('q') || '';
 
   // Load secondary state from sessionStorage on mount
@@ -68,9 +73,11 @@ export default function SourceBrowserPage() {
   }
 
   const [activeSourceKey, setActiveSourceKey] = useState(sourceFromUrl);
-  const [activeCategory, setActiveCategory] = useState<string | number>(categoryFromUrl);
+  const [activeCategory, setActiveCategory] = useState<string | number>(
+    categoryFromUrl,
+  );
 
- // 使用 TanStack Query 获取源列表
+  // 使用 TanStack Query 获取源列表
   const {
     data: sourcesData,
     isLoading: loadingSources,
@@ -90,29 +97,32 @@ export default function SourceBrowserPage() {
       return data.sources || [];
     },
     staleTime: 30 * 60 * 1000, // 30 分钟 - 源列表很少变化
-    gcTime: 60 * 60 * 1000,     // 1 小时
+    gcTime: 60 * 60 * 1000, // 1 小时
   });
 
   const sources: Source[] = sourcesData || [];
   const activeSource = useMemo(
     () => sources.find((s) => s.key === activeSourceKey),
-    [sources, activeSourceKey]
+    [sources, activeSourceKey],
   );
 
   // Helper function to update URL params
-  const updateUrlParams = useCallback((updates: Record<string, string | null>) => {
-    const params = new URLSearchParams(searchParams.toString());
-    Object.entries(updates).forEach(([key, value]) => {
-      if (value) {
-        params.set(key, value);
-      } else {
-        params.delete(key);
-      }
-    });
-    router.replace(`${pathname}?${params.toString()}`, { scroll: false });
-  }, [searchParams, pathname, router]);
+  const updateUrlParams = useCallback(
+    (updates: Record<string, string | null>) => {
+      const params = new URLSearchParams(searchParams.toString());
+      Object.entries(updates).forEach(([key, value]) => {
+        if (value) {
+          params.set(key, value);
+        } else {
+          params.delete(key);
+        }
+      });
+      router.replace(`${pathname}?${params.toString()}`, { scroll: false });
+    },
+    [searchParams, pathname, router],
+  );
 
- // 使用 TanStack Query 获取分类列表
+  // 使用 TanStack Query 获取分类列表
   const {
     data: categoriesData,
     isLoading: loadingCategories,
@@ -121,14 +131,14 @@ export default function SourceBrowserPage() {
     queryKey: ['sourceBrowser', 'categories', activeSourceKey],
     queryFn: async () => {
       const res = await fetch(
-        `/api/source-browser/categories?source=${encodeURIComponent(activeSourceKey)}`
+        `/api/source-browser/categories?source=${encodeURIComponent(activeSourceKey)}`,
       );
       if (!res.ok) throw new Error('获取分类失败');
       const data = await res.json();
       return data.categories || [];
     },
     staleTime: 30 * 60 * 1000, // 30 分钟 - 分类列表很少变化
-    gcTime: 60 * 60 * 1000,     // 1 小时
+    gcTime: 60 * 60 * 1000, // 1 小时
     enabled: !!activeSourceKey, // 只在有选中的源时才请求
   });
 
@@ -170,21 +180,30 @@ export default function SourceBrowserPage() {
   const [debounceId, setDebounceId] = useState<NodeJS.Timeout | null>(null);
 
   // 二级筛选（地区 / 年份 / 关键词）
-  const [filterKeyword, setFilterKeyword] = useState(secondaryStateRef.current?.filterKeyword || '');
-  const [filterYear, setFilterYear] = useState<string>(secondaryStateRef.current?.filterYear || '');
+  const [filterKeyword, setFilterKeyword] = useState(
+    secondaryStateRef.current?.filterKeyword || '',
+  );
+  const [filterYear, setFilterYear] = useState<string>(
+    secondaryStateRef.current?.filterYear || '',
+  );
   const [availableYears, setAvailableYears] = useState<string[]>([]);
 
   // 详情预览
   const [previewOpen, setPreviewOpen] = useState(false);
   const [previewLoading, setPreviewLoading] = useState(false);
   const [previewError, setPreviewError] = useState<string | null>(null);
-  const [previewData, setPreviewData] = useState<GlobalSearchResult | null>(null);
+  const [previewData, setPreviewData] = useState<GlobalSearchResult | null>(
+    null,
+  );
   const [previewItem, setPreviewItem] = useState<Item | null>(null);
   const [previewDouban, setPreviewDouban] = useState<DoubanItem | null>(null);
   const [previewDoubanLoading, setPreviewDoubanLoading] = useState(false);
   const [previewDoubanId, setPreviewDoubanId] = useState<number | null>(null);
   type BangumiTag = { name: string };
-  type BangumiInfoboxValue = string | { v: string } | Array<string | { v: string }>;
+  type BangumiInfoboxValue =
+    | string
+    | { v: string }
+    | Array<string | { v: string }>;
   type BangumiInfoboxEntry = { key: string; value: BangumiInfoboxValue };
   type BangumiSubject = {
     name?: string;
@@ -195,16 +214,19 @@ export default function SourceBrowserPage() {
     infobox?: BangumiInfoboxEntry[];
     summary?: string;
   };
-  const [previewBangumi, setPreviewBangumi] = useState<BangumiSubject | null>(null);
+  const [previewBangumi, setPreviewBangumi] = useState<BangumiSubject | null>(
+    null,
+  );
   const [previewBangumiLoading, setPreviewBangumiLoading] = useState(false);
-  const [previewSearchPick, setPreviewSearchPick] = useState<GlobalSearchResult | null>(null);
+  const [previewSearchPick, setPreviewSearchPick] =
+    useState<GlobalSearchResult | null>(null);
 
   const fetchItems = useCallback(
     async (
       sourceKey: string,
       typeId: string | number,
       p = 1,
-      append = false
+      append = false,
     ) => {
       if (!sourceKey || !typeId) return;
       if (append) setLoadingMore(true);
@@ -213,8 +235,8 @@ export default function SourceBrowserPage() {
       try {
         const res = await fetch(
           `/api/source-browser/list?source=${encodeURIComponent(
-            sourceKey
-          )}&type_id=${encodeURIComponent(String(typeId))}&page=${p}`
+            sourceKey,
+          )}&type_id=${encodeURIComponent(String(typeId))}&page=${p}`,
         );
         if (!res.ok) throw new Error('获取列表失败');
         const data = (await res.json()) as {
@@ -227,7 +249,7 @@ export default function SourceBrowserPage() {
         setPageCount(Number(data.meta?.pagecount || 1));
         // 更新可选年份
         const years = Array.from(
-          new Set(list.map((i) => (i.year || '').trim()).filter(Boolean))
+          new Set(list.map((i) => (i.year || '').trim()).filter(Boolean)),
         );
         years.sort((a, b) => (parseInt(b) || 0) - (parseInt(a) || 0));
         setAvailableYears(years);
@@ -242,7 +264,7 @@ export default function SourceBrowserPage() {
         else setLoadingItems(false);
       }
     },
-    []
+    [],
   );
 
   // 当分类变化时加载内容
@@ -265,8 +287,8 @@ export default function SourceBrowserPage() {
       try {
         const res = await fetch(
           `/api/source-browser/search?source=${encodeURIComponent(
-            sourceKey
-          )}&q=${encodeURIComponent(q)}&page=${p}`
+            sourceKey,
+          )}&q=${encodeURIComponent(q)}&page=${p}`,
         );
         if (!res.ok) throw new Error('搜索失败');
         const data = (await res.json()) as {
@@ -278,7 +300,7 @@ export default function SourceBrowserPage() {
         setPage(Number(data.meta?.page || p));
         setPageCount(Number(data.meta?.pagecount || 1));
         const years = Array.from(
-          new Set(list.map((i) => (i.year || '').trim()).filter(Boolean))
+          new Set(list.map((i) => (i.year || '').trim()).filter(Boolean)),
         );
         years.sort((a, b) => (parseInt(b) || 0) - (parseInt(a) || 0));
         setAvailableYears(years);
@@ -293,7 +315,7 @@ export default function SourceBrowserPage() {
         else setLoadingItems(false);
       }
     },
-    []
+    [],
   );
 
   useEffect(() => {
@@ -342,7 +364,7 @@ export default function SourceBrowserPage() {
           }
         }
       },
-      { root: null, rootMargin: '200px', threshold: 0 }
+      { root: null, rootMargin: '200px', threshold: 0 },
     );
     observer.observe(el);
     return () => observer.disconnect();
@@ -424,7 +446,7 @@ export default function SourceBrowserPage() {
       arr = arr.filter(
         (i) =>
           (i.title || '').toLowerCase().includes(kw) ||
-          (i.remarks || '').toLowerCase().includes(kw)
+          (i.remarks || '').toLowerCase().includes(kw),
       );
     }
     // 年份筛选（精确匹配）
@@ -438,11 +460,11 @@ export default function SourceBrowserPage() {
         return arr.sort((a, b) => b.title.localeCompare(a.title));
       case 'year-asc':
         return arr.sort(
-          (a, b) => (parseInt(a.year) || 0) - (parseInt(b.year) || 0)
+          (a, b) => (parseInt(a.year) || 0) - (parseInt(b.year) || 0),
         );
       case 'year-desc':
         return arr.sort(
-          (a, b) => (parseInt(b.year) || 0) - (parseInt(a.year) || 0)
+          (a, b) => (parseInt(b.year) || 0) - (parseInt(a.year) || 0),
         );
       default:
         return arr; // 保持上游顺序
@@ -463,13 +485,14 @@ export default function SourceBrowserPage() {
 
       // 2) 缓存未命中，回源请求 /api/douban/details
       const fallback = await fetch(
-        `/api/douban/details?id=${encodeURIComponent(String(doubanId))}`
+        `/api/douban/details?id=${encodeURIComponent(String(doubanId))}`,
       );
       if (fallback.ok) {
         const dbData = (await fallback.json()) as
           | { code: number; message: string; data?: DoubanItem }
           | DoubanItem;
-        const normalized = (dbData as { data?: DoubanItem }).data || (dbData as DoubanItem);
+        const normalized =
+          (dbData as { data?: DoubanItem }).data || (dbData as DoubanItem);
         setPreviewDouban(normalized);
         // 3) 回写缓存（4小时）
         try {
@@ -494,7 +517,9 @@ export default function SourceBrowserPage() {
     try {
       setPreviewBangumiLoading(true);
       setPreviewBangumi(null);
-      const res = await fetch(`/api/proxy/bangumi?path=v0/subjects/${bangumiId}`);
+      const res = await fetch(
+        `/api/proxy/bangumi?path=v0/subjects/${bangumiId}`,
+      );
       if (res.ok) {
         const data = (await res.json()) as {
           name?: string;
@@ -527,8 +552,8 @@ export default function SourceBrowserPage() {
     try {
       const res = await fetch(
         `/api/detail?source=${encodeURIComponent(
-          activeSourceKey
-        )}&id=${encodeURIComponent(item.id)}`
+          activeSourceKey,
+        )}&id=${encodeURIComponent(item.id)}`,
       );
       if (!res.ok) throw new Error('获取详情失败');
       const data = (await res.json()) as GlobalSearchResult;
@@ -540,15 +565,15 @@ export default function SourceBrowserPage() {
         const normalize = (s: string) =>
           (s || '').replace(/\s+/g, '').toLowerCase();
         const variants = Array.from(
-          new Set([item.title, (item.title || '').replace(/\s+/g, '')])
+          new Set([item.title, (item.title || '').replace(/\s+/g, '')]),
         ).filter(Boolean) as string[];
 
         for (const v of variants) {
           try {
             const res = await fetch(
               `/api/search/one?resourceId=${encodeURIComponent(
-                activeSourceKey
-              )}&q=${encodeURIComponent(v)}`
+                activeSourceKey,
+              )}&q=${encodeURIComponent(v)}`,
             );
             if (!res.ok) continue;
             const payload = (await res.json()) as {
@@ -564,10 +589,10 @@ export default function SourceBrowserPage() {
                   (r.year &&
                     String(r.year).toLowerCase() ===
                       String(item.year).toLowerCase())) &&
-                r.douban_id
+                r.douban_id,
             );
             const matchTitleOnly = list.find(
-              (r) => normalize(r.title) === tNorm && r.douban_id
+              (r) => normalize(r.title) === tNorm && r.douban_id,
             );
             const pick = matchStrict || matchTitleOnly || null;
             if (pick && pick.douban_id) {
@@ -610,7 +635,7 @@ export default function SourceBrowserPage() {
 
   return (
     <PageLayout activePath='/source-browser'>
-      <div className='max-w-7xl mx-auto space-y-6 -mt-6 md:mt-0 pb-40 md:pb-safe-bottom'>
+      <PageContainer className='space-y-6'>
         {/* Header - 美化版 */}
         <div className='relative'>
           <div className='absolute inset-0 bg-emerald-400/10 rounded-2xl blur-3xl'></div>
@@ -661,7 +686,9 @@ export default function SourceBrowserPage() {
             ) : sourceError ? (
               <div className='flex items-center gap-2 px-4 py-3 rounded-lg bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800'>
                 <span className='text-sm text-red-600 dark:text-red-400'>
-                  {sourceError instanceof Error ? sourceError.message : '获取源失败'}
+                  {sourceError instanceof Error
+                    ? sourceError.message
+                    : '获取源失败'}
                 </span>
               </div>
             ) : sources.length === 0 ? (
@@ -718,7 +745,7 @@ export default function SourceBrowserPage() {
                       setMode(newMode);
                       updateUrlParams({
                         mode: newMode === 'search' ? 'search' : null,
-                        q: val.trim() || null
+                        q: val.trim() || null,
                       });
                       if (val.trim()) {
                         fetchSearch(activeSourceKey, val.trim(), 1);
@@ -734,7 +761,7 @@ export default function SourceBrowserPage() {
                       setMode(newMode);
                       updateUrlParams({
                         mode: newMode === 'search' ? 'search' : null,
-                        q: query.trim() || null
+                        q: query.trim() || null,
                       });
                     }
                   }}
@@ -772,7 +799,7 @@ export default function SourceBrowserPage() {
                         | 'title-asc'
                         | 'title-desc'
                         | 'year-asc'
-                        | 'year-desc'
+                        | 'year-desc',
                     )
                   }
                   className='sm:flex-1 sm:min-w-[120px] px-2 sm:px-3 py-2 rounded-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-xs sm:text-sm'
@@ -834,7 +861,9 @@ export default function SourceBrowserPage() {
                     </div>
                   ) : categoryError ? (
                     <div className='flex items-center gap-2 px-4 py-3 rounded-lg bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-sm text-red-600 dark:text-red-400'>
-                      {categoryError instanceof Error ? categoryError.message : '获取分类失败'}
+                      {categoryError instanceof Error
+                        ? categoryError.message
+                        : '获取分类失败'}
                     </div>
                   ) : categories.length === 0 ? (
                     <div className='text-center w-full py-6'>
@@ -919,7 +948,9 @@ export default function SourceBrowserPage() {
                               <div className='w-full h-full flex items-center justify-center text-gray-400 text-xs sm:text-sm'>
                                 <div className='text-center'>
                                   <Tv className='w-8 h-8 sm:w-12 sm:h-12 mx-auto mb-1 sm:mb-2 opacity-50' />
-                                  <div className='text-[10px] sm:text-sm'>无封面</div>
+                                  <div className='text-[10px] sm:text-sm'>
+                                    无封面
+                                  </div>
                                 </div>
                               </div>
                             )}
@@ -1003,8 +1034,18 @@ export default function SourceBrowserPage() {
                   onClick={() => setPreviewOpen(false)}
                   title='关闭'
                 >
-                  <svg className='w-5 h-5' fill='none' stroke='currentColor' viewBox='0 0 24 24'>
-                    <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M6 18L18 6M6 6l12 12' />
+                  <svg
+                    className='w-5 h-5'
+                    fill='none'
+                    stroke='currentColor'
+                    viewBox='0 0 24 24'
+                  >
+                    <path
+                      strokeLinecap='round'
+                      strokeLinejoin='round'
+                      strokeWidth={2}
+                      d='M6 18L18 6M6 6l12 12'
+                    />
                   </svg>
                 </button>
               </div>
@@ -1017,8 +1058,16 @@ export default function SourceBrowserPage() {
                   </div>
                 ) : previewError ? (
                   <div className='flex items-center gap-3 px-4 py-3 rounded-xl bg-red-50 dark:bg-red-900/20 border-2 border-red-200 dark:border-red-800 text-sm text-red-600 dark:text-red-400'>
-                    <svg className='w-5 h-5 shrink-0' fill='currentColor' viewBox='0 0 20 20'>
-                      <path fillRule='evenodd' d='M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z' clipRule='evenodd' />
+                    <svg
+                      className='w-5 h-5 shrink-0'
+                      fill='currentColor'
+                      viewBox='0 0 20 20'
+                    >
+                      <path
+                        fillRule='evenodd'
+                        d='M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z'
+                        clipRule='evenodd'
+                      />
                     </svg>
                     {previewError}
                   </div>
@@ -1255,16 +1304,14 @@ export default function SourceBrowserPage() {
                             {Array.isArray(previewBangumi.tags) &&
                               previewBangumi.tags.length > 0 && (
                                 <div className='flex flex-wrap gap-2 text-xs'>
-                                  {previewBangumi.tags
-                                    .slice(0, 10)
-                                    .map((t) => (
-                                      <span
-                                        key={t.name}
-                                        className='px-2 py-0.5 rounded-full bg-gray-100 dark:bg-gray-700'
-                                      >
-                                        {t.name}
-                                      </span>
-                                    ))}
+                                  {previewBangumi.tags.slice(0, 10).map((t) => (
+                                    <span
+                                      key={t.name}
+                                      className='px-2 py-0.5 rounded-full bg-gray-100 dark:bg-gray-700'
+                                    >
+                                      {t.name}
+                                    </span>
+                                  ))}
                                 </div>
                               )}
                             {Array.isArray(previewBangumi.infobox) &&
@@ -1278,12 +1325,12 @@ export default function SourceBrowserPage() {
                                         {Array.isArray(info.value)
                                           ? info.value
                                               .map((v) =>
-                                                typeof v === 'string' ? v : v.v
+                                                typeof v === 'string' ? v : v.v,
                                               )
                                               .join('、')
                                           : typeof info.value === 'string'
-                                          ? info.value
-                                          : info.value.v}
+                                            ? info.value
+                                            : info.value.v}
                                       </div>
                                     ))}
                                 </div>
@@ -1324,7 +1371,11 @@ export default function SourceBrowserPage() {
                     className='group relative inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold shadow-lg shadow-blue-500/30 hover:shadow-xl hover:shadow-blue-500/40 transition-all duration-300 hover:scale-105'
                   >
                     <div className='absolute inset-0 rounded-xl bg-blue-400 blur-lg opacity-0 group-hover:opacity-50 transition-opacity -z-10'></div>
-                    <svg className='w-4 h-4' fill='currentColor' viewBox='0 0 20 20'>
+                    <svg
+                      className='w-4 h-4'
+                      fill='currentColor'
+                      viewBox='0 0 20 20'
+                    >
                       <path d='M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z' />
                     </svg>
                     立即播放
@@ -1334,7 +1385,7 @@ export default function SourceBrowserPage() {
             </div>
           </div>
         )}
-      </div>
+      </PageContainer>
     </PageLayout>
   );
 }
