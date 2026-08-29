@@ -1857,7 +1857,7 @@ function SearchPageClient() {
         </div>
 
         {/* 搜索结果或搜索历史 */}
-        <div className='mt-12 overflow-visible'>
+        <div className='mt-12 overflow-visible max-w-7xl mx-auto'>
           {showResults ||
           (searchType === 'youtube' &&
             (youtubeMode === 'popular' || youtubeResults)) ||
