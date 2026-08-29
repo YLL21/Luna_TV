@@ -276,7 +276,7 @@ export default function ReleaseCalendarPage() {
           <div className='mb-8'>
             <div className='flex items-center gap-3 mb-4'>
               <Calendar className='w-8 h-8 text-blue-600' />
-              <h1 className='text-3xl font-bold text-gray-900 dark:text-white'>
+              <h1 className='text-2xl sm:text-3xl font-bold text-gray-800 dark:text-gray-200'>
                 影视上映日程
               </h1>
             </div>

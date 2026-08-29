@@ -643,7 +643,7 @@ export default function SourceBrowserPage() {
               <Layers className='relative w-8 h-8 text-white' />
             </div>
             <div className='flex-1'>
-              <h1 className='text-3xl md:text-4xl font-bold bg-emerald-600 dark:bg-emerald-400 bg-clip-text text-transparent'>
+              <h1 className='text-2xl sm:text-3xl font-bold text-gray-800 dark:text-gray-200'>
                 源浏览器
               </h1>
               <p className='text-sm text-gray-600 dark:text-gray-400 mt-1'>

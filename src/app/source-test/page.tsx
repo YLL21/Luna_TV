@@ -64,7 +64,7 @@ export default function SourceTestPage() {
           <div className='flex items-center justify-center w-12 h-12 bg-red-100 dark:bg-red-900/30 rounded-xl mx-auto'>
             <ShieldExclamationIcon className='w-6 h-6 text-red-600 dark:text-red-400' />
           </div>
-          <h1 className='text-xl font-semibold text-gray-900 dark:text-gray-100'>
+          <h1 className='text-xl font-bold text-gray-800 dark:text-gray-200'>
             无访问权限
           </h1>
           <p className='text-sm text-gray-600 dark:text-gray-400 leading-6'>

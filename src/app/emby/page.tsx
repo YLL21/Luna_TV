@@ -360,7 +360,9 @@ export default function PrivateLibraryPage() {
         <div className='mb-6'>
           <div className='flex items-center justify-between mb-4'>
             <div className='flex items-center gap-3'>
-              <h1 className='text-2xl font-bold'>Emby</h1>
+              <h1 className='text-2xl sm:text-3xl font-bold text-gray-800 dark:text-gray-200'>
+                Emby
+              </h1>
               {!loading &&
                 listData &&
                 listData.pages[0]?.total > 0 &&

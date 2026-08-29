@@ -2648,13 +2648,12 @@ function LivePageClient() {
               <div className='relative mx-auto w-24 h-24 bg-red-500 rounded-2xl shadow-2xl flex items-center justify-center transform hover:scale-105 transition-transform duration-300'>
                 {null}
                 {/* 脉冲效果 */}
-                <div className='absolute -inset-2 bg-red-500 rounded-2xl opacity-20 animate-pulse'></div>
               </div>
             </div>
 
             {/* 错误信息 */}
             <div className='space-y-4 mb-8'>
-              <h2 className='text-2xl font-bold text-gray-800 dark:text-gray-200'>
+              <h2 className='text-xl font-bold text-gray-800 dark:text-gray-200'>
                 哎呀，出现了一些问题
               </h2>
               <div className='bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg p-4'>
@@ -2687,7 +2686,7 @@ function LivePageClient() {
       <PageContainer className='flex flex-col gap-3 py-4'>
         {/* 第一行：页面标题 */}
         <div className='py-1'>
-          <h1 className='text-xl font-semibold text-gray-900 dark:text-gray-100 flex items-center gap-2'>
+          <h1 className='text-2xl font-bold text-gray-800 dark:text-gray-200 flex items-center gap-2'>
             <Radio className='w-5 h-5 text-blue-500 shrink-0' />
             <div className='min-w-0 flex-1 flex items-center gap-2'>
               {/* 频道名称 - 点击展开/收起 */}
@@ -4080,7 +4079,9 @@ function LivePageGuard() {
       <PageLayout>
         <div className='flex flex-col items-center justify-center min-h-[60vh] text-gray-500 dark:text-gray-400'>
           <Radio className='h-16 w-16 mb-4 opacity-30' />
-          <h2 className='text-xl font-semibold mb-2'>直播功能未开启</h2>
+          <h2 className='text-xl font-bold text-gray-800 dark:text-gray-200 mb-2'>
+            直播功能未开启
+          </h2>
           <p className='text-sm opacity-70'>请联系管理员开启直播功能</p>
         </div>
       </PageLayout>

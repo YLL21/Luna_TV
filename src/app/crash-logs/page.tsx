@@ -83,7 +83,9 @@ export default function CrashLogsPage() {
         <div className='flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6'>
           <div className='flex items-center gap-2 sm:gap-3'>
             <AlertTriangle className='w-6 h-6 sm:w-8 sm:h-8 text-red-500 flex-shrink-0' />
-            <h1 className='text-2xl sm:text-3xl font-bold'>崩溃日志</h1>
+            <h1 className='text-2xl sm:text-3xl font-bold text-gray-800 dark:text-gray-200'>
+              崩溃日志
+            </h1>
           </div>
           <div className='flex flex-col sm:flex-row gap-2 w-full sm:w-auto'>
             {logs.length > 0 && (
@@ -117,7 +119,7 @@ export default function CrashLogsPage() {
           <div className='grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6'>
             {/* 日志列表 */}
             <div className='space-y-2 sm:space-y-3'>
-              <h2 className='text-lg sm:text-xl font-semibold mb-3 sm:mb-4'>
+              <h2 className='text-lg sm:text-xl font-bold mb-3 sm:mb-4'>
                 崩溃记录 ({logs.length})
               </h2>
               {logs.map((log, index) => (
@@ -165,7 +167,7 @@ export default function CrashLogsPage() {
             <div className='lg:sticky lg:top-4 lg:self-start'>
               {selectedLog ? (
                 <div className='bg-white dark:bg-gray-800 rounded-lg p-4 sm:p-6 space-y-3 sm:space-y-4'>
-                  <h2 className='text-lg sm:text-xl font-semibold mb-3 sm:mb-4'>
+                  <h2 className='text-lg sm:text-xl font-bold mb-3 sm:mb-4'>
                     详细信息
                   </h2>
 

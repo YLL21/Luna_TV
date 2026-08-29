@@ -540,7 +540,7 @@ const PlayStatsPage: React.FC = () => {
       <PageLayout activePath='/play-stats'>
         <PageContainer className='py-8'>
           <div className='mb-8'>
-            <h1 className='text-3xl font-bold text-gray-900 dark:text-white'>
+            <h1 className='text-2xl sm:text-3xl font-bold text-gray-800 dark:text-gray-200'>
               {isAdmin ? '播放统计' : '个人统计'}
             </h1>
             <p className='text-gray-600 dark:text-gray-400 mt-2'>
@@ -591,7 +591,7 @@ const PlayStatsPage: React.FC = () => {
         <PageContainer className='py-8'>
           {/* 页面标题和描述 */}
           <div className='mb-6'>
-            <h1 className='text-3xl font-bold text-gray-900 dark:text-white'>
+            <h1 className='text-2xl sm:text-3xl font-bold text-gray-800 dark:text-gray-200'>
               播放统计
             </h1>
             <p className='text-gray-600 dark:text-gray-400 mt-2'>
@@ -1512,7 +1512,7 @@ const PlayStatsPage: React.FC = () => {
                 ).length > 0 && (
                   <div className='mb-8'>
                     <div className='flex items-center gap-2 mb-4'>
-                      <h2 className='text-xl font-semibold text-gray-900 dark:text-white'>
+                      <h2 className='text-xl font-bold text-gray-800 dark:text-gray-200'>
                         有新集数
                       </h2>
                       <div className='flex items-center gap-1'>
@@ -1610,7 +1610,7 @@ const PlayStatsPage: React.FC = () => {
                 ).length > 0 && (
                   <div className='mb-8'>
                     <div className='flex items-center gap-2 mb-4'>
-                      <h2 className='text-xl font-semibold text-gray-900 dark:text-white'>
+                      <h2 className='text-xl font-bold text-gray-800 dark:text-gray-200'>
                         继续观看
                       </h2>
                       <div className='flex items-center gap-1'>
@@ -1842,7 +1842,7 @@ const PlayStatsPage: React.FC = () => {
           {/* 页面标题和刷新按钮 */}
           <div className='flex justify-between items-start mb-8'>
             <div>
-              <h1 className='text-3xl font-bold text-gray-900 dark:text-white'>
+              <h1 className='text-2xl sm:text-3xl font-bold text-gray-800 dark:text-gray-200'>
                 个人统计
               </h1>
               <p className='text-gray-600 dark:text-gray-400 mt-2'>
@@ -2216,7 +2216,7 @@ const PlayStatsPage: React.FC = () => {
             ).length > 0 && (
               <div className='mb-8'>
                 <div className='flex items-center gap-2 mb-4'>
-                  <h2 className='text-xl font-semibold text-gray-900 dark:text-white'>
+                  <h2 className='text-xl font-bold text-gray-800 dark:text-gray-200'>
                     有新集数
                   </h2>
                   <div className='flex items-center gap-1'>
@@ -2313,7 +2313,7 @@ const PlayStatsPage: React.FC = () => {
             ).length > 0 && (
               <div className='mb-8'>
                 <div className='flex items-center gap-2 mb-4'>
-                  <h2 className='text-xl font-semibold text-gray-900 dark:text-white'>
+                  <h2 className='text-xl font-bold text-gray-800 dark:text-gray-200'>
                     继续观看
                   </h2>
                   <div className='flex items-center gap-1'>

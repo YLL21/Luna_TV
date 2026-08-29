@@ -238,7 +238,7 @@ export default function WatchRoomPage() {
         <div className='flex items-center justify-center min-h-screen'>
           <div className='text-center max-w-md'>
             <RefreshCw className='w-16 h-16 mx-auto mb-4 text-indigo-500 animate-spin' />
-            <h2 className='text-xl font-semibold text-gray-900 dark:text-gray-100 mb-2'>
+            <h2 className='text-xl font-bold text-gray-800 dark:text-gray-200 mb-2'>
               加载配置中...
             </h2>
           </div>
@@ -254,7 +254,7 @@ export default function WatchRoomPage() {
         <div className='flex items-center justify-center min-h-screen'>
           <div className='text-center max-w-md'>
             <Video className='w-16 h-16 mx-auto mb-4 text-gray-400' />
-            <h2 className='text-xl font-semibold text-gray-900 dark:text-gray-100 mb-2'>
+            <h2 className='text-xl font-bold text-gray-800 dark:text-gray-200 mb-2'>
               观影室未启用
             </h2>
             <p className='text-gray-600 dark:text-gray-400 mb-4'>
@@ -273,7 +273,7 @@ export default function WatchRoomPage() {
         <div className='flex items-center justify-center min-h-screen'>
           <div className='text-center max-w-md'>
             <RefreshCw className='w-16 h-16 mx-auto mb-4 text-indigo-500 animate-spin' />
-            <h2 className='text-xl font-semibold text-gray-900 dark:text-gray-100 mb-2'>
+            <h2 className='text-xl font-bold text-gray-800 dark:text-gray-200 mb-2'>
               正在连接观影室服务器...
             </h2>
           </div>
@@ -288,7 +288,7 @@ export default function WatchRoomPage() {
         {/* 页面标题 */}
         <div className='py-1'>
           <div className='flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2'>
-            <h1 className='text-xl sm:text-2xl font-semibold text-gray-900 dark:text-gray-100 flex items-center gap-2'>
+            <h1 className='text-2xl font-bold text-gray-800 dark:text-gray-200 flex items-center gap-2'>
               <Users className='w-5 h-5 sm:w-6 sm:h-6 text-indigo-500' />
               观影室
               {currentRoom && (
@@ -344,7 +344,7 @@ export default function WatchRoomPage() {
           {activeTab === 'create' && (
             <div className='max-w-2xl mx-auto py-8'>
               <div className='bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700'>
-                <h2 className='text-xl font-bold text-gray-900 dark:text-gray-100 mb-6'>
+                <h2 className='text-xl font-bold text-gray-800 dark:text-gray-200 mb-6'>
                   创建新房间
                 </h2>
 
@@ -713,7 +713,7 @@ export default function WatchRoomPage() {
           {activeTab === 'join' && (
             <div className='max-w-2xl mx-auto py-8'>
               <div className='bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700'>
-                <h2 className='text-xl font-bold text-gray-900 dark:text-gray-100 mb-6'>
+                <h2 className='text-xl font-bold text-gray-800 dark:text-gray-200 mb-6'>
                   加入房间
                 </h2>
 

@@ -9455,7 +9455,7 @@ function AdminPageClient() {
       <PageLayout activePath='/admin'>
         <PageContainer>
           <div>
-            <h1 className='text-2xl font-bold text-gray-900 dark:text-gray-100 mb-8'>
+            <h1 className='text-2xl sm:text-3xl font-bold text-gray-800 dark:text-gray-200 mb-8'>
               管理员设置
             </h1>
             <div className='space-y-6'>
@@ -9485,7 +9485,7 @@ function AdminPageClient() {
         <div>
           {/* 标题 + 重置配置按钮 */}
           <div className='flex items-center gap-2 mb-8'>
-            <h1 className='text-2xl font-bold text-gray-900 dark:text-gray-100'>
+            <h1 className='text-2xl sm:text-3xl font-bold text-gray-800 dark:text-gray-200'>
               管理员设置
             </h1>
             {config && role === 'owner' && (

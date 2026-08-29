@@ -478,7 +478,7 @@ export default function TVBoxConfigPage() {
               <Tv className='w-6 h-6 text-blue-600 dark:text-blue-400' />
             </div>
             <div>
-              <h1 className='text-2xl md:text-3xl font-bold text-gray-900 dark:text-white'>
+              <h1 className='text-2xl sm:text-3xl font-bold text-gray-800 dark:text-gray-200'>
                 TVBox 配置
               </h1>
               <p className='text-gray-600 dark:text-gray-400'>
@@ -608,7 +608,7 @@ export default function TVBoxConfigPage() {
 
         {/* 配置链接卡片 */}
         <div className='bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 mb-6 border border-gray-200 dark:border-gray-700'>
-          <h2 className='text-xl font-semibold mb-4 text-gray-900 dark:text-white'>
+          <h2 className='text-xl font-bold mb-4 text-gray-800 dark:text-gray-200'>
             配置链接
           </h2>
 
@@ -1071,7 +1071,7 @@ export default function TVBoxConfigPage() {
             <div className='flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 p-4 pb-0'>
               <div className='flex items-center gap-2'>
                 <Activity className='w-5 h-5 text-blue-600 dark:text-blue-400' />
-                <h2 className='text-xl font-semibold text-gray-900 dark:text-white'>
+                <h2 className='text-xl font-bold text-gray-800 dark:text-gray-200'>
                   配置诊断
                 </h2>
               </div>
@@ -2473,7 +2473,7 @@ export default function TVBoxConfigPage() {
 
         {/* 快速开始 */}
         <div className='bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 mb-6 border border-gray-200 dark:border-gray-700'>
-          <h2 className='text-xl font-semibold mb-4 text-gray-900 dark:text-white'>
+          <h2 className='text-xl font-bold mb-4 text-gray-800 dark:text-gray-200'>
             快速开始
           </h2>
           <ol className='text-sm text-gray-600 dark:text-gray-400 space-y-2 list-decimal list-inside'>
@@ -2486,7 +2486,7 @@ export default function TVBoxConfigPage() {
 
         {/* 核心特性 */}
         <div className='bg-blue-50 dark:bg-blue-900/20 rounded-xl p-6 mb-6 border border-blue-200 dark:border-blue-700'>
-          <h2 className='text-xl font-semibold mb-4 text-gray-900 dark:text-white'>
+          <h2 className='text-xl font-bold mb-4 text-gray-800 dark:text-gray-200'>
             核心特性
           </h2>
           <div className='grid md:grid-cols-2 gap-4 text-sm'>
@@ -2519,7 +2519,7 @@ export default function TVBoxConfigPage() {
 
         {/* 常见问题 */}
         <div className='bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 border border-gray-200 dark:border-gray-700'>
-          <h2 className='text-xl font-semibold mb-4 text-gray-900 dark:text-white'>
+          <h2 className='text-xl font-bold mb-4 text-gray-800 dark:text-gray-200'>
             常见问题
           </h2>
           <div className='space-y-4 text-sm'>
