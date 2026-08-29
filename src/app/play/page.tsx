@@ -4946,8 +4946,8 @@ function PlayPageClient() {
           poster: videoCover,
           volume: 0.7,
           isLive: false,
-          // iOS设备需要静音才能自动播放，参考ArtPlayer源码处理
-          muted: isIOS || isSafari,
+          // 默认静音：自动播放已关闭，用户取消静音后恢复 0.7 音量
+          muted: true,
           autoplay: shouldAutoPlay,
           pip: true,
           autoSize: false,
@@ -5792,6 +5792,23 @@ function PlayPageClient() {
           setError(null);
           setPlayerReady(true); // 标记播放器已就绪，启用观影室同步
 
+          // 页面不够大时优先保留网页全屏，保证足够的可视播放区域
+          // 仅桌面端触发（移动端有 autoOrientation 横竖屏适配），且只在就绪时执行一次
+          if (
+            !isMobile &&
+            typeof window !== 'undefined' &&
+            window.innerHeight < 700
+          ) {
+            try {
+              if (!artPlayerRef.current.fullscreenWeb) {
+                artPlayerRef.current.fullscreenWeb = true;
+                console.log('窗口高度不足 700px，已自动进入网页全屏');
+              }
+            } catch (err) {
+              console.warn('自动网页全屏失败:', err);
+            }
+          }
+
           // 使用ArtPlayer layers API添加分辨率徽章（带渐变和发光效果）
           const video = artPlayerRef.current.video as HTMLVideoElement;
 
@@ -6017,28 +6034,8 @@ function PlayPageClient() {
             }
           }
 
-          // iOS设备自动播放优化：如果是静音启动的，在开始播放后恢复音量
-          if ((isIOS || isSafari) && artPlayerRef.current.muted) {
-            console.log('iOS设备静音自动播放，准备在播放开始后恢复音量');
-
-            const handleFirstPlay = () => {
-              setTimeout(() => {
-                if (artPlayerRef.current && artPlayerRef.current.muted) {
-                  artPlayerRef.current.muted = false;
-                  artPlayerRef.current.volume = lastVolumeRef.current || 0.7;
-                  console.log(
-                    'iOS设备已恢复音量:',
-                    artPlayerRef.current.volume,
-                  );
-                }
-              }, 500); // 延迟500ms确保播放稳定
-
-              // 只执行一次
-              artPlayerRef.current.off('video:play', handleFirstPlay);
-            };
-
-            artPlayerRef.current.on('video:play', handleFirstPlay);
-          }
+          // 默认静音启动，不自动恢复音量（用户手动取消静音）
+          // 原有 iOS 静音自动播放恢复音量的逻辑已随“默认静音”策略移除
 
           // 精确解决弹幕菜单与进度条拖拽冲突 - 基于ArtPlayer原生拖拽逻辑
           const fixDanmakuProgressConflict = () => {

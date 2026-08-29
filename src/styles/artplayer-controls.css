@@ -12,17 +12,16 @@
   background-color: #000 !important;
 }
 
-/* ===== Controls Hover Area Fix ===== */
-/* 增加控制栏底部的 hover 触发区域，解决全屏时需要移到很下面才能显示控制栏的问题 */
+/* ===== Controls Bottom Alignment ===== */
+/* 控制栏尽可能贴合播放器底边：去除原 hover 扩展区预留的底部 padding */
 .art-video-player .art-bottom {
-  /* 增加底部 padding，扩大 hover 区域 */
-  padding-bottom: 40px !important;
+  padding-bottom: 0 !important;
 }
 
-/* 全屏时增加更大的 hover 区域 */
+/* 全屏/网页全屏同样置底 */
 .art-video-player.art-fullscreen .art-bottom,
 .art-video-player.art-fullscreen-web .art-bottom {
-  padding-bottom: 60px !important;
+  padding-bottom: 0 !important;
 }
 
 /* ===== Volume Control Hover Fix ===== */
@@ -100,8 +99,38 @@
   margin: 0 2px !important;
 }
 
+/* ===== Control Button Alignment ===== */
+/* 所有控制按钮统一高度并垂直居中，左右两组按钮基线对齐 */
+.art-video-player .art-controls .art-control {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 42px !important;
+  line-height: 1 !important;
+}
+
+/* 图标容器与 SVG 垂直居中，避免基线错位 */
+.art-video-player .art-controls .art-icon {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.art-video-player .art-controls .art-icon svg {
+  display: block !important;
+  margin: 0 auto !important;
+}
+
+/* 自定义文字按钮（如"弹"）与图标按钮同高居中 */
+.art-video-player .art-controls .art-control span {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 100% !important;
+}
+
 .art-video-player .art-controls .art-control button,
-.art-video-player .art-controls .art-control [role="button"] {
+.art-video-player .art-controls .art-control [role='button'] {
   color: #fff !important;
   opacity: 1 !important;
   transition: transform 0.15s ease !important;
@@ -110,7 +139,7 @@
 }
 
 .art-video-player .art-controls .art-control button:hover,
-.art-video-player .art-controls .art-control [role="button"]:hover {
+.art-video-player .art-controls .art-control [role='button']:hover {
   transform: scale(1.08) !important;
 }
 
@@ -131,6 +160,6 @@
 .art-video-player .art-controls .art-time {
   color: #fff !important;
   font-variant-numeric: tabular-nums !important;
-  text-shadow: 0 1px 2px rgba(0,0,0,0.9) !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9) !important;
   letter-spacing: 0.3px !important;
 }
