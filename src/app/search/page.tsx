@@ -2977,7 +2977,6 @@ function SearchPageClient() {
                                 ></path>
                               </svg>
                             </div>
-                            <div className='absolute inset-0 rounded-full bg-blue-400/30 animate-ping'></div>
                           </div>
                           <div className='text-center'>
                             <p className='text-base font-semibold text-gray-800 dark:text-gray-200 mb-1'>

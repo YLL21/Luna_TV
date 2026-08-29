@@ -1167,7 +1167,7 @@ const VideoCard = forwardRef<VideoCardHandle, VideoCardProps>(
                   <PlayCircleIcon
                     size={50}
                     strokeWidth={1.5}
-                    className='text-white fill-transparent transition-all duration-300 ease-out hover:text-blue-500 hover:scale-[1.15] drop-shadow-[0_0_8px_rgba(59,176,254,0.6)]'
+                    className='text-white fill-transparent transition-all duration-300 ease-out hover:text-blue-500 hover:scale-[1.15]'
                     style={
                       {
                         WebkitUserSelect: 'none',
@@ -1919,12 +1919,11 @@ const VideoCard = forwardRef<VideoCardHandle, VideoCardProps>(
                 }[themeColor];
 
                 const dotColor = {
-                  green:
-                    'group-hover:bg-blue-500 dark:group-hover:bg-blue-400 group-hover:shadow-[0_0_8px_rgba(59,176,254,0.6)]',
+                  green: 'group-hover:bg-blue-500 dark:group-hover:bg-blue-400',
                   orange:
-                    'group-hover:bg-orange-500 dark:group-hover:bg-orange-400 group-hover:shadow-[0_0_8px_rgba(249,115,22,0.6)]',
+                    'group-hover:bg-orange-500 dark:group-hover:bg-orange-400',
                   yellow:
-                    'group-hover:bg-yellow-500 dark:group-hover:bg-yellow-400 group-hover:shadow-[0_0_8px_rgba(234,179,8,0.6)]',
+                    'group-hover:bg-yellow-500 dark:group-hover:bg-yellow-400',
                 }[themeColor];
 
                 const iconColor = {

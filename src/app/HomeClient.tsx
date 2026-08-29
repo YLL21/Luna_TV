@@ -1104,7 +1104,6 @@ function HomeClient({
                 {reminderItems.length === 0 && (
                   <div className='col-span-full flex flex-col items-center justify-center py-16 px-4'>
                     <div className='mb-6 relative'>
-                      <div className='absolute inset-0 bg-orange-300 dark:bg-orange-600 opacity-20 blur-3xl rounded-full animate-pulse'></div>
                       <svg
                         className='w-32 h-32 relative z-10'
                         viewBox='0 0 200 200'
@@ -1423,7 +1422,6 @@ function HomeClient({
                   <div className='col-span-full flex flex-col items-center justify-center py-16 px-4'>
                     {/* SVG 插画 - 空收藏夹 */}
                     <div className='mb-6 relative'>
-                      <div className='absolute inset-0 bg-pink-300 dark:bg-pink-600 opacity-20 blur-3xl rounded-full animate-pulse'></div>
                       <svg
                         className='w-32 h-32 relative z-10'
                         viewBox='0 0 200 200'

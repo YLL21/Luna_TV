@@ -638,7 +638,6 @@ export default function SourceBrowserPage() {
       <PageContainer className='space-y-6'>
         {/* Header - 美化版 */}
         <div className='relative'>
-          <div className='absolute inset-0 bg-emerald-400/10 rounded-2xl blur-3xl'></div>
           <div className='relative flex items-center gap-4 bg-white/80 dark:bg-gray-800/80 backdrop-blur-xl rounded-2xl p-6 border border-gray-200/50 dark:border-gray-700/50 shadow-xl'>
             <div className='relative w-16 h-16 rounded-2xl bg-emerald-500 flex items-center justify-center hover:scale-110 transition-transform duration-300'>
               <Layers className='relative w-8 h-8 text-white' />

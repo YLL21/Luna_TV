@@ -384,7 +384,6 @@ export default function ShortDramaPage() {
                       </svg>
                     </div>
                     {/* 光圈效果 */}
-                    <div className='absolute inset-0 rounded-full bg-blue-400/30 animate-ping'></div>
                   </div>
 
                   {/* 文字 */}
@@ -406,8 +405,6 @@ export default function ShortDramaPage() {
             <div className='flex justify-center py-16'>
               <div className='relative px-12 py-10 rounded-3xl bg-gray-50 dark:bg-gray-800/40 border border-gray-200/50 dark:border-gray-700/50 shadow-xl backdrop-blur-sm overflow-hidden max-w-md'>
                 {/* 装饰性元素 */}
-                <div className='absolute top-0 left-0 w-32 h-32 bg-blue-200/20 rounded-full blur-3xl'></div>
-                <div className='absolute bottom-0 right-0 w-32 h-32 bg-blue-200/20 rounded-full blur-3xl'></div>
 
                 {/* 内容 */}
                 <div className='relative flex flex-col items-center gap-4'>
@@ -429,8 +426,6 @@ export default function ShortDramaPage() {
                       </svg>
                     </div>
                     {/* 浮动小点装饰 */}
-                    <div className='absolute -top-1 -right-1 w-3 h-3 bg-blue-400 rounded-full animate-ping'></div>
-                    <div className='absolute -bottom-1 -left-1 w-2 h-2 bg-pink-400 rounded-full animate-pulse'></div>
                   </div>
 
                   {/* 文字内容 */}

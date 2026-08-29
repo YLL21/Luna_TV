@@ -598,8 +598,6 @@ export default function PrivateLibraryPage() {
         {isSearchMode && !isSearching && searchResults.length === 0 && (
           <div className='flex justify-center py-16'>
             <div className='relative px-12 py-10 rounded-3xl bg-gray-50 dark:bg-gray-800/40 border border-gray-200/50 dark:border-gray-700/50 shadow-xl backdrop-blur-sm overflow-hidden max-w-md'>
-              <div className='absolute top-0 left-0 w-32 h-32 bg-green-200/20 rounded-full blur-3xl'></div>
-              <div className='absolute bottom-0 right-0 w-32 h-32 bg-blue-200/20 rounded-full blur-3xl'></div>
               <div className='relative flex flex-col items-center gap-4'>
                 <div className='relative'>
                   <div className='w-24 h-24 rounded-full bg-gray-100 dark:bg-gray-700 flex items-center justify-center shadow-lg'>
@@ -617,8 +615,6 @@ export default function PrivateLibraryPage() {
                       ></path>
                     </svg>
                   </div>
-                  <div className='absolute -top-1 -right-1 w-3 h-3 bg-green-400 rounded-full animate-ping'></div>
-                  <div className='absolute -bottom-1 -left-1 w-2 h-2 bg-teal-400 rounded-full animate-pulse'></div>
                 </div>
                 <div className='text-center space-y-2'>
                   <h3 className='text-xl font-bold text-gray-800 dark:text-gray-200'>

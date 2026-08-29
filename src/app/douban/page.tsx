@@ -476,9 +476,6 @@ function DoubanPageClient() {
           {/* 选择器组件 */}
           {type !== 'custom' ? (
             <div className='relative bg-white/80 dark:bg-gray-800/60 rounded-2xl p-4 sm:p-6 border border-blue-200/40 dark:border-blue-700/40 backdrop-blur-md shadow-lg hover:shadow-xl transition-all duration-300'>
-              <div className='absolute -top-20 -right-20 w-40 h-40 bg-blue-300/20 rounded-full blur-3xl pointer-events-none'></div>
-              <div className='absolute -bottom-20 -left-20 w-40 h-40 bg-green-300/20 rounded-full blur-3xl pointer-events-none'></div>
-
               <div className='relative'>
                 <DoubanSelector
                   type={type as 'movie' | 'tv' | 'show' | 'anime'}
@@ -493,9 +490,6 @@ function DoubanPageClient() {
             </div>
           ) : (
             <div className='relative bg-white/80 dark:bg-gray-800/60 rounded-2xl p-4 sm:p-6 border border-blue-200/40 dark:border-blue-700/40 backdrop-blur-md shadow-lg hover:shadow-xl transition-all duration-300'>
-              <div className='absolute -top-20 -right-20 w-40 h-40 bg-blue-300/20 rounded-full blur-3xl pointer-events-none'></div>
-              <div className='absolute -bottom-20 -left-20 w-40 h-40 bg-green-300/20 rounded-full blur-3xl pointer-events-none'></div>
-
               <div className='relative'>
                 <DoubanCustomSelector
                   customCategories={customCategories}
@@ -664,7 +658,6 @@ function DoubanPageClient() {
                             ></path>
                           </svg>
                         </div>
-                        <div className='absolute inset-0 rounded-full bg-blue-400/30 animate-ping'></div>
                       </div>
                       <div className='text-center'>
                         <p className='text-base font-semibold text-gray-800 dark:text-gray-200 mb-1'>
@@ -683,8 +676,6 @@ function DoubanPageClient() {
               {!isLoading && selectorsReady && allItems.length === 0 && (
                 <div className='flex justify-center py-16'>
                   <div className='relative px-12 py-10 rounded-3xl bg-gray-50 dark:bg-gray-800/40 border border-gray-200/50 dark:border-gray-700/50 shadow-xl backdrop-blur-sm overflow-hidden max-w-md'>
-                    <div className='absolute top-0 left-0 w-32 h-32 bg-blue-200/20 rounded-full blur-3xl'></div>
-                    <div className='absolute bottom-0 right-0 w-32 h-32 bg-pink-200/20 rounded-full blur-3xl'></div>
                     <div className='relative flex flex-col items-center gap-4'>
                       <div className='relative'>
                         <div className='w-24 h-24 rounded-full bg-gray-100 dark:bg-gray-700 flex items-center justify-center shadow-lg'>
@@ -702,8 +693,6 @@ function DoubanPageClient() {
                             ></path>
                           </svg>
                         </div>
-                        <div className='absolute -top-1 -right-1 w-3 h-3 bg-blue-400 rounded-full animate-ping'></div>
-                        <div className='absolute -bottom-1 -left-1 w-2 h-2 bg-purple-400 rounded-full animate-pulse'></div>
                       </div>
                       <div className='text-center space-y-2'>
                         <h3 className='text-xl font-bold text-gray-800 dark:text-gray-200'>
@@ -842,7 +831,6 @@ function DoubanPageClient() {
                             ></path>
                           </svg>
                         </div>
-                        <div className='absolute inset-0 rounded-full bg-blue-400/30 animate-ping'></div>
                       </div>
                       <div className='text-center'>
                         <p className='text-base font-semibold text-gray-800 dark:text-gray-200 mb-1'>
@@ -862,8 +850,6 @@ function DoubanPageClient() {
                 <div className='flex justify-center py-16'>
                   <div className='relative px-12 py-10 rounded-3xl bg-gray-50 dark:bg-gray-800/40 border border-gray-200/50 dark:border-gray-700/50 shadow-xl backdrop-blur-sm overflow-hidden max-w-md'>
                     {/* 装饰性元素 */}
-                    <div className='absolute top-0 left-0 w-32 h-32 bg-blue-200/20 rounded-full blur-3xl'></div>
-                    <div className='absolute bottom-0 right-0 w-32 h-32 bg-pink-200/20 rounded-full blur-3xl'></div>
 
                     {/* 内容 */}
                     <div className='relative flex flex-col items-center gap-4'>
@@ -885,8 +871,6 @@ function DoubanPageClient() {
                           </svg>
                         </div>
                         {/* 浮动小点装饰 */}
-                        <div className='absolute -top-1 -right-1 w-3 h-3 bg-blue-400 rounded-full animate-ping'></div>
-                        <div className='absolute -bottom-1 -left-1 w-2 h-2 bg-purple-400 rounded-full animate-pulse'></div>
                       </div>
 
                       {/* 文字内容 */}
