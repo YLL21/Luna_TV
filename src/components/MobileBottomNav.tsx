@@ -2,7 +2,18 @@
 
 'use client';
 
-import { Box, Cat, Clover, Film, Globe, Home, PlaySquare, Radio, Star, Tv } from 'lucide-react';
+import {
+  Box,
+  Cat,
+  Clover,
+  Film,
+  Globe,
+  Home,
+  PlaySquare,
+  Radio,
+  Star,
+  Tv,
+} from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -89,9 +100,9 @@ const MobileBottomNav = ({ activePath }: MobileBottomNavProps) => {
       icon: Cat,
       label: '动漫',
       href: '/douban?type=anime',
-      activeGradient: 'bg-emerald-400',
+      activeGradient: 'bg-blue-400',
       activeTextColor: 'text-white',
-      hoverBg: 'hover:bg-emerald-500/20',
+      hoverBg: 'hover:bg-blue-500/20',
     },
     {
       icon: Clover,
@@ -147,7 +158,10 @@ const MobileBottomNav = ({ activePath }: MobileBottomNavProps) => {
       if (href === '/' && decodedActive === '/') return true;
 
       // 源浏览特殊处理
-      if (href === '/source-browser' && decodedActive.startsWith('/source-browser'))
+      if (
+        href === '/source-browser' &&
+        decodedActive.startsWith('/source-browser')
+      )
         return true;
 
       // 短剧特殊处理
