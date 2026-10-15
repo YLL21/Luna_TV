@@ -71,6 +71,7 @@ import { SearchResult } from '@/lib/types';
 import {
   applyFirstPartyM3u8Proxy,
   applyVideoPlayProxy,
+  getArtPlayerType,
   getVideoResolutionFromM3u8,
   isFirstPartyM3u8Proxy,
   processImageUrl,
@@ -4742,8 +4743,10 @@ function PlayPageClient() {
           // 修复：标记切换中，阻止 video:ratechange 将浏览器重置的 1.0 保存到 localStorage
           isSourceSwitchingRef.current = true;
 
-          // 新地址切换，重置 Worker 代理降级标记（非 m3u8 路径用）
-          artPlayerRef.current._proxyFallbackDone = false;
+        // ☁️ 新地址切换，重置 Worker 代理降级标记（非 m3u8 路径用）
+        artPlayerRef.current._proxyFallbackDone = false;
+        // 切换的新地址可能是 m3u8 代理地址，也可能是普通格式，每次都要重新指定 type
+        artPlayerRef.current.option.type = getArtPlayerType(videoUrl);
 
           let switchPromise: Promise<any>;
           if (isEpisodeChange) {
@@ -4898,6 +4901,8 @@ function PlayPageClient() {
         artPlayerRef.current = new Artplayer({
           container: artRef.current,
           url: videoUrl,
+          // 代理地址的扩展名无法被 ArtPlayer 识别为 m3u8，必须显式指定
+          type: getArtPlayerType(videoUrl),
           poster: videoCover,
           volume: 0.7,
           isLive: false,
