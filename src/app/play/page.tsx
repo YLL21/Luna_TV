@@ -11,10 +11,6 @@ import { Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { toast } from 'sonner';
 
-import PageContainer from '@/components/PageContainer';
-import VideoCard from '@/components/VideoCard';
-import CommentSection from '@/components/play/CommentSection';
-import FavoriteButton from '@/components/play/FavoriteButton';
 import artplayerPluginAutoThumbnail from '@/lib/artplayer-plugin-auto-thumbnail';
 import artplayerPluginChromecast from '@/lib/artplayer-plugin-chromecast';
 import artplayerPluginLiquidGlass from '@/lib/artplayer-plugin-liquid-glass';
@@ -33,6 +29,7 @@ import {
   getDoubanActorMovies,
 } from '@/lib/douban.client';
 import { normalizeDownloadSource } from '@/lib/download';
+import OptimizedHlsLoader from '@/lib/hls-loader';
 import { SearchResult } from '@/lib/types';
 import {
   applyFirstPartyM3u8Proxy,
@@ -44,6 +41,36 @@ import {
   stripVideoPlayProxy,
   VideoSourceTestResult,
 } from '@/lib/utils';
+import type { DanmuManualOverride } from '@/hooks/useDanmu';
+import { useDanmu } from '@/hooks/useDanmu';
+
+import AcgSearch from '@/components/AcgSearch';
+import DanmuManualMatchModal, {
+  type DanmuManualSelection,
+} from '@/components/DanmuManualMatchModal';
+import DownloadEpisodeSelector from '@/components/download/DownloadEpisodeSelector';
+import EpisodeSelector from '@/components/EpisodeSelector';
+import NetDiskSearchResults from '@/components/NetDiskSearchResults';
+import PageContainer from '@/components/PageContainer';
+import PageLayout from '@/components/PageLayout';
+import BackToTopButton from '@/components/play/BackToTopButton';
+import CollapseButton from '@/components/play/CollapseButton';
+import DanmuSettingsPanel from '@/components/play/DanmuSettingsPanel';
+import DownloadButtons from '@/components/play/DownloadButtons';
+import LoadingScreen from '@/components/play/LoadingScreen';
+import NetDiskButton from '@/components/play/NetDiskButton';
+import OwnerChangeDialog from '@/components/play/OwnerChangeDialog';
+import PlayErrorDisplay from '@/components/play/PlayErrorDisplay';
+import PlayInfoPanel from '@/components/play/PlayInfoPanel';
+import { SeekButtonsSettingsPanel } from '@/components/play/SeekButtonsSettingsPanel';
+import SourceSwitchDialog from '@/components/play/SourceSwitchDialog';
+import VideoLoadingOverlay from '@/components/play/VideoLoadingOverlay';
+import WatchRoomSyncBanner from '@/components/play/WatchRoomSyncBanner';
+import WebSRSettingsPanel from '@/components/play/WebSRSettingsPanel';
+import SkipController, { SkipSettingsButton } from '@/components/SkipController';
+import VideoCard from '@/components/VideoCard';
+import CommentSection from '@/components/play/CommentSection';
+import FavoriteButton from '@/components/play/FavoriteButton';
 import { useWatchRoomContextSafe } from '@/components/WatchRoomProvider';
 
 import { useDownload } from '@/contexts/DownloadContext';
