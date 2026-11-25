@@ -4965,6 +4965,9 @@ function PlayPageClient() {
               const hls = new Hls({
                 debug: false,
                 enableWorker: true,
+                // iOS 17.1+ 优先使用 ManagedMediaSource 以获得更稳定的 MSE 体验
+                // 参考：https://developer.mozilla.org/en-US/docs/Web/API/ManagedMediaSource
+                preferManagedMediaSource: true,
                 // 关闭低延迟模式以改善点播体验
                 // HLS.js 默认 lowLatencyMode: true，主要为 LL-HLS 直播流设计
                 // 点播场景下会导致：缓冲区过小、网络波动时容易卡顿、CPU 负担增加
