@@ -65,3 +65,16 @@ data/
 
 # project workspace memory
 .workbuddy/
+
+# 上游同步/排查临时产物
+_patch_*.patch
+_fetch_blobs*.py
+_tmp_*
+*.flag
+fetch*.log
+push*.log
+sync_diag.log
+netdiag.log
+gh_diag.log
+install_sync*.log
+typecheck.log
