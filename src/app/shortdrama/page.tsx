@@ -1,18 +1,17 @@
-/* eslint-disable @typescript-eslint/no-explicit-any, react-hooks/exhaustive-deps, no-console */
+/* eslint-disable react-hooks/exhaustive-deps, no-console */
 
 'use client';
 
+import { infiniteQueryOptions, useInfiniteQuery } from '@tanstack/react-query';
 import { ChevronUp, Filter, Search } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { useInfiniteQuery, infiniteQueryOptions } from '@tanstack/react-query';
 
 import {
   getShortDramaCategories,
   getShortDramaList,
-  searchShortDramas,
 } from '@/lib/shortdrama.client';
 import { cleanExpiredCache } from '@/lib/shortdrama-cache';
-import { ShortDramaCategory, ShortDramaItem } from '@/lib/types';
+import { ShortDramaCategory } from '@/lib/types';
 
 import PageContainer from '@/components/PageContainer';
 import PageLayout from '@/components/PageLayout';
@@ -22,17 +21,11 @@ import VirtualGrid from '@/components/VirtualGrid';
 const PAGE_SIZE = 20;
 
 // Query Options 工厂函数
-const shortDramaListOptions = (
-  selectedCategory: number | null,
-  searchQuery: string,
-  isSearchMode: boolean,
-) =>
+// 注意：上游 API 不支持搜索，搜索只在已加载的数据里本地过滤，不参与 queryKey
+const shortDramaListOptions = (selectedCategory: number | null) =>
   infiniteQueryOptions({
-    queryKey: ['shortdramas', selectedCategory, searchQuery, isSearchMode],
+    queryKey: ['shortdramas', selectedCategory],
     queryFn: async ({ pageParam = 1 }) => {
-      if (isSearchMode && searchQuery) {
-        return await searchShortDramas(searchQuery, pageParam, PAGE_SIZE);
-      }
       if (selectedCategory) {
         return await getShortDramaList(selectedCategory, pageParam, PAGE_SIZE);
       }
@@ -42,7 +35,7 @@ const shortDramaListOptions = (
     getNextPageParam: (lastPage, allPages) => {
       return lastPage.hasMore ? allPages.length + 1 : undefined;
     },
-    enabled: !!selectedCategory || isSearchMode,
+    enabled: !!selectedCategory,
     staleTime: 2 * 60 * 1000,
     gcTime: 5 * 60 * 1000,
   });
@@ -51,7 +44,6 @@ export default function ShortDramaPage() {
   const [categories, setCategories] = useState<ShortDramaCategory[]>([]);
   const [selectedCategory, setSelectedCategory] = useState<number | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
-  const [isSearchMode, setIsSearchMode] = useState(false);
   const [showBackToTop, setShowBackToTop] = useState(false);
   const [useVirtualization, setUseVirtualization] = useState(() => {
     if (typeof window !== 'undefined') {
@@ -62,22 +54,25 @@ export default function ShortDramaPage() {
   });
 
   // 使用 useInfiniteQuery 替代手动状态管理
-  const {
-    data,
-    fetchNextPage,
-    hasNextPage,
-    isFetchingNextPage,
-    isLoading,
-    isError,
-  } = useInfiniteQuery(
-    shortDramaListOptions(selectedCategory, searchQuery, isSearchMode),
-  );
+  const { data, fetchNextPage, hasNextPage, isFetchingNextPage, isLoading } =
+    useInfiniteQuery(shortDramaListOptions(selectedCategory));
 
   // 扁平化所有页面的数据
   const allDramas = useMemo(
     () => data?.pages.flatMap((page) => page.list) ?? [],
     [data],
   );
+
+  // 本地搜索：只在当前分类已加载的数据里按名称过滤
+  const trimmedQuery = searchQuery.trim();
+  const isSearchMode = trimmedQuery.length > 0;
+  const filteredDramas = useMemo(() => {
+    if (!isSearchMode) return allDramas;
+    const keyword = trimmedQuery.toLowerCase();
+    return allDramas.filter((drama) =>
+      drama.name?.toLowerCase().includes(keyword),
+    );
+  }, [allDramas, isSearchMode, trimmedQuery]);
 
   // 加载完成后如果当前分类是空的，自动跳到下一个有内容的分类
   useEffect(() => {
@@ -105,6 +100,8 @@ export default function ShortDramaPage() {
       if (useVirtualization) return;
       if (isLoading) return;
       if (observer.current) observer.current.disconnect();
+      // 搜索时不自动翻页，避免为了凑结果连续请求上游
+      if (isSearchMode) return;
       observer.current = new IntersectionObserver((entries) => {
         if (entries[0].isIntersecting && hasNextPage && !isFetchingNextPage) {
           fetchNextPage();
@@ -118,6 +115,7 @@ export default function ShortDramaPage() {
       isFetchingNextPage,
       useVirtualization,
       fetchNextPage,
+      isSearchMode,
     ],
   );
 
@@ -171,7 +169,6 @@ export default function ShortDramaPage() {
   // 处理搜索
   const handleSearch = useCallback((query: string) => {
     setSearchQuery(query);
-    setIsSearchMode(!!query);
   }, []);
 
   // 返回顶部功能
@@ -181,7 +178,7 @@ export default function ShortDramaPage() {
         top: 0,
         behavior: 'smooth',
       });
-    } catch (error) {
+    } catch {
       document.body.scrollTop = 0;
     }
   };
@@ -226,7 +223,7 @@ export default function ShortDramaPage() {
           </div>
 
           {/* 分类筛选 */}
-          {!isSearchMode && categories.length > 0 && (
+          {categories.length > 0 && (
             <div className='mb-6'>
               <div className='flex items-center space-x-2.5 mb-4'>
                 <div className='w-9 h-9 rounded-xl bg-blue-500 flex items-center justify-center shadow-lg shadow-blue-500/30'>
@@ -298,28 +295,31 @@ export default function ShortDramaPage() {
           {/* 短剧网格 */}
           {useVirtualization ? (
             <VirtualGrid
-              items={allDramas}
+              items={filteredDramas}
               className='grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6'
               rowGapClass='pb-4'
               estimateRowHeight={280}
               endReached={() => {
-                if (hasNextPage && !isFetchingNextPage) {
+                // 搜索时不自动翻页，由用户点击"加载更多"
+                if (!isSearchMode && hasNextPage && !isFetchingNextPage) {
                   fetchNextPage();
                 }
               }}
               endReachedThreshold={3}
-              restoreKey={`shortdrama:${isSearchMode ? `search:${searchQuery.trim()}` : `cat:${selectedCategory ?? ''}`}`}
+              restoreKey={`shortdrama:cat:${selectedCategory ?? ''}${isSearchMode ? `:search:${trimmedQuery}` : ''}`}
               renderItem={(drama, index) => (
                 <ShortDramaCard drama={drama} priority={index < 30} />
               )}
             />
           ) : (
             <div className='grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6'>
-              {allDramas.map((drama, index) => (
+              {filteredDramas.map((drama, index) => (
                 <div
                   key={`${drama.id}-${index}`}
                   ref={
-                    index === allDramas.length - 1 ? lastDramaElementRef : null
+                    index === filteredDramas.length - 1
+                      ? lastDramaElementRef
+                      : null
                   }
                 >
                   <ShortDramaCard drama={drama} />
@@ -357,8 +357,25 @@ export default function ShortDramaPage() {
             </div>
           )}
 
+          {/* 搜索范围提示：仅搜索已加载内容，可手动加载更多 */}
+          {isSearchMode && !isLoading && hasNextPage && (
+            <div className='flex flex-col items-center gap-3 mt-6 text-center'>
+              <p className='text-xs sm:text-sm text-gray-600 dark:text-gray-400'>
+                仅搜索当前分类已加载的 {allDramas.length}{' '}
+                部短剧，找不到可以加载更多后再搜
+              </p>
+              <button
+                onClick={() => fetchNextPage()}
+                disabled={isFetchingNextPage}
+                className='px-5 py-2 rounded-lg text-sm font-medium bg-blue-500 hover:bg-blue-600 text-white shadow-md hover:shadow-lg disabled:opacity-60 disabled:cursor-not-allowed transition-all duration-300'
+              >
+                {isFetchingNextPage ? '加载中...' : '加载更多'}
+              </button>
+            </div>
+          )}
+
           {/* 无更多数据提示 */}
-          {!isLoading && !hasNextPage && allDramas.length > 0 && (
+          {!isLoading && !hasNextPage && filteredDramas.length > 0 && (
             <div className='flex justify-center mt-12 py-8'>
               <div className='relative px-8 py-5 rounded-2xl bg-blue-50 dark:bg-blue-900/20 border border-blue-200/50 dark:border-blue-700/50 shadow-lg backdrop-blur-sm overflow-hidden'>
                 {/* 装饰性背景 */}
@@ -392,7 +409,7 @@ export default function ShortDramaPage() {
                       已经到底了～
                     </p>
                     <p className='text-xs text-gray-600 dark:text-gray-400'>
-                      共 {allDramas.length} 部短剧
+                      共 {filteredDramas.length} 部短剧
                     </p>
                   </div>
                 </div>
@@ -401,7 +418,7 @@ export default function ShortDramaPage() {
           )}
 
           {/* 无搜索结果 */}
-          {!isLoading && allDramas.length === 0 && isSearchMode && (
+          {!isLoading && filteredDramas.length === 0 && isSearchMode && (
             <div className='flex justify-center py-16'>
               <div className='relative px-12 py-10 rounded-3xl bg-gray-50 dark:bg-gray-800/40 border border-gray-200/50 dark:border-gray-700/50 shadow-xl backdrop-blur-sm overflow-hidden max-w-md'>
                 {/* 装饰性元素 */}
@@ -434,7 +451,9 @@ export default function ShortDramaPage() {
                       没有找到相关短剧
                     </h3>
                     <p className='text-sm text-gray-600 dark:text-gray-400 max-w-xs'>
-                      换个关键词试试，或者浏览其他分类
+                      {hasNextPage
+                        ? '当前分类已加载的内容里没有匹配项，可以加载更多、换个关键词或切换分类'
+                        : '换个关键词试试，或者切换其他分类'}
                     </p>
                   </div>
 
