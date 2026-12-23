@@ -78,7 +78,6 @@ export default function TopContentList({ topSources, className = '' }: TopConten
 
       {topSources.length === 0 && (
         <div className="text-center py-8">
-          {null}
           <p className="text-sm text-gray-500 dark:text-gray-400">
             还没有播放数据
           </p>

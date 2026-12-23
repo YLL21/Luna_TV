@@ -1157,7 +1157,6 @@ const VideoCard = forwardRef<VideoCardHandle, VideoCardProps>(
                 ) : isUpcoming ? (
                   // 即将上映 - 显示敬请期待
                   <div className='flex flex-col items-center gap-2 bg-black/60 backdrop-blur-md px-6 py-4 rounded-xl'>
-                    {null}
                     <span className='text-white font-bold text-sm whitespace-nowrap'>
                       敬请期待
                     </span>
@@ -1430,7 +1429,6 @@ const VideoCard = forwardRef<VideoCardHandle, VideoCardProps>(
                   return false;
                 }}
               >
-                {null}
                 <span>已完结</span>
               </div>
             )}

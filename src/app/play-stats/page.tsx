@@ -1044,7 +1044,6 @@ const PlayStatsPage: React.FC = () => {
                               <div className='flex flex-col gap-2'>
                                 {(userStat as any).lastLoginIp && (
                                   <div className='flex items-start gap-1.5 text-xs text-gray-700 dark:text-gray-300 min-w-0'>
-                                    {null}
                                     <span className='font-mono break-words flex-1 min-w-0'>
                                       {(userStat as any).lastLoginIp}
                                     </span>
@@ -1489,7 +1488,6 @@ const PlayStatsPage: React.FC = () => {
                             !upcomingLoading &&
                             upcomingInitialized && (
                               <div className='text-center py-6'>
-                                {null}
                                 <div className='text-purple-100 text-sm'>
                                   暂无即将上映的内容
                                 </div>
@@ -2193,7 +2191,6 @@ const PlayStatsPage: React.FC = () => {
                         !upcomingLoading &&
                         upcomingInitialized && (
                           <div className='text-center py-6'>
-                            {null}
                             <div className='text-purple-100 text-sm'>
                               暂无即将上映的内容
                             </div>

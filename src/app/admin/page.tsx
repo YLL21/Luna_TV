@@ -2390,7 +2390,6 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
                         <span className='text-base font-medium text-gray-900 dark:text-gray-100'>
                           显示成人内容
                         </span>
-                        {null}
                       </div>
                       <p className='text-sm text-gray-600 dark:text-gray-400 mt-1'>
                         允许此用户查看被标记为成人资源的视频源（需要同时启用站点级别和用户组级别的成人内容开关，优先级：用户
@@ -2687,7 +2686,6 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
                           <span className='text-base font-medium text-gray-900 dark:text-gray-100'>
                             显示成人内容
                           </span>
-                          {null}
                         </div>
                         <p className='text-sm text-gray-600 dark:text-gray-400 mt-1'>
                           允许此用户组查看被标记为成人资源的视频源（需要同时启用站点级别的成人内容开关）
@@ -2991,7 +2989,6 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
                           <span className='text-base font-medium text-gray-900 dark:text-gray-100'>
                             显示成人内容
                           </span>
-                          {null}
                         </div>
                         <p className='text-sm text-gray-600 dark:text-gray-400 mt-1'>
                           允许此用户组查看被标记为成人资源的视频源（需要同时启用站点级别的成人内容开关）
@@ -5218,7 +5215,7 @@ const VideoSourceConfig = ({
                 className='w-4 h-4 text-red-600 bg-gray-100 border-gray-300 rounded focus:ring-red-500 dark:focus:ring-red-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600'
               />
               <span className='text-sm font-medium text-gray-700 dark:text-gray-300'>
-                标记为成人资源 {null}
+                标记为成人资源
               </span>
             </label>
             {newSource.is_adult && (
@@ -5382,7 +5379,7 @@ const VideoSourceConfig = ({
                       className='w-4 h-4 text-red-600 bg-gray-100 border-gray-300 rounded focus:ring-red-500'
                     />
                     <span className='text-sm font-medium text-gray-700 dark:text-gray-300'>
-                      标记为成人资源 {null}
+                      标记为成人资源
                     </span>
                   </label>
                 </div>
@@ -7404,7 +7401,7 @@ const SiteConfigComponent = ({
       <div>
         <div className='flex items-center justify-between'>
           <label className='block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2'>
-            显示成人内容 {null}
+            显示成人内容
           </label>
           <button
             type='button'
@@ -8564,7 +8561,6 @@ const LiveSourceConfig = ({
           </>
         ) : (
           <div className='text-center py-8'>
-            {null}
             <p className='text-gray-600 dark:text-gray-400 text-sm'>
               暂无检测数据
             </p>
