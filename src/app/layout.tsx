@@ -50,7 +50,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const config = await getConfig();
   let siteName = process.env.NEXT_PUBLIC_SITE_NAME || 'MoonTV';
   if (storageType !== 'localstorage') {
-    siteName = config.SiteConfig.SiteName;
+    siteName = config.SiteConfig.SiteName || siteName;
   }
 
   return {

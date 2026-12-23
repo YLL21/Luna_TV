@@ -790,7 +790,8 @@ export default function ReleaseCalendarPage() {
                                         }`}
                                         title={`${item.title} - ${item.director}`}
                                       >
-                                        {item.title} ({item.region})
+                                        {item.title}
+                                        {item.region ? ` (${item.region})` : ''}
                                       </div>
                                     ))}
                                     {uniqueDayItems.length > 2 && (
