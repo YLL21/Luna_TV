@@ -67,7 +67,9 @@ import SourceSwitchDialog from '@/components/play/SourceSwitchDialog';
 import VideoLoadingOverlay from '@/components/play/VideoLoadingOverlay';
 import WatchRoomSyncBanner from '@/components/play/WatchRoomSyncBanner';
 import WebSRSettingsPanel from '@/components/play/WebSRSettingsPanel';
-import SkipController, { SkipSettingsButton } from '@/components/SkipController';
+import SkipController, {
+  SkipSettingsButton,
+} from '@/components/SkipController';
 import VideoCard from '@/components/VideoCard';
 import CommentSection from '@/components/play/CommentSection';
 import FavoriteButton from '@/components/play/FavoriteButton';
@@ -1864,7 +1866,10 @@ function PlayPageClient() {
   };
 
   // 完整测速（桌面设备）
-  const fullSpeedTest = async (sources: SearchResult[], weights: Record<string, number> = {}): Promise<SearchResult> => {
+  const fullSpeedTest = async (
+    sources: SearchResult[],
+    weights: Record<string, number> = {},
+  ): Promise<SearchResult> => {
     // 固定并发数测速，避免源数量多时同时创建大量 hls 实例拖垮设备
     const MAX_CONCURRENT_TEST = 4;
     // 限制最大测试数量为20个源（平衡速度和覆盖率）
@@ -1915,9 +1920,8 @@ function PlayPageClient() {
           return;
         }
 
-        const episodeUrl = source.episodes.length > 1
-          ? source.episodes[1]
-          : source.episodes[0];
+        const episodeUrl =
+          source.episodes.length > 1 ? source.episodes[1] : source.episodes[0];
 
         const testResult = await getVideoResolutionFromM3u8(episodeUrl, {
           timeoutMs: 9000,
@@ -1950,7 +1954,9 @@ function PlayPageClient() {
         const is2KHighSpeed = quality === '2K' && speedMBps >= 6;
 
         if (is4KHighSpeed || is2KHighSpeed) {
-          console.log(`✓ 找到顶级优质源: ${source.source_name} (${quality}, ${testResult.loadSpeed})，停止测速`);
+          console.log(
+            `✓ 找到顶级优质源: ${source.source_name} (${quality}, ${testResult.loadSpeed})，停止测速`,
+          );
           shouldStop = true;
         }
       } catch (error) {
@@ -1977,10 +1983,10 @@ function PlayPageClient() {
           await testOne(current);
           // 任务间延迟，让资源有时间清理
           if (cursor < sourcesToTest.length && !shouldStop) {
-            await new Promise(resolve => setTimeout(resolve, 200));
+            await new Promise((resolve) => setTimeout(resolve, 200));
           }
         }
-      }
+      },
     );
     await Promise.all(workers);
 
@@ -4739,10 +4745,10 @@ function PlayPageClient() {
           // 修复：标记切换中，阻止 video:ratechange 将浏览器重置的 1.0 保存到 localStorage
           isSourceSwitchingRef.current = true;
 
-        // ☁️ 新地址切换，重置 Worker 代理降级标记（非 m3u8 路径用）
-        artPlayerRef.current._proxyFallbackDone = false;
-        // 切换的新地址可能是 m3u8 代理地址，也可能是普通格式，每次都要重新指定 type
-        artPlayerRef.current.option.type = getArtPlayerType(videoUrl);
+          // ☁️ 新地址切换，重置 Worker 代理降级标记（非 m3u8 路径用）
+          artPlayerRef.current._proxyFallbackDone = false;
+          // 切换的新地址可能是 m3u8 代理地址，也可能是普通格式，每次都要重新指定 type
+          artPlayerRef.current.option.type = getArtPlayerType(videoUrl);
 
           let switchPromise: Promise<any>;
           if (isEpisodeChange) {
@@ -4945,6 +4951,20 @@ function PlayPageClient() {
                 video.hls.destroy();
               }
 
+              // Older Safari/iOS exposes native HLS but no supported MSE. Do not
+              // attach hls.js there: it leaves an otherwise playable video blank.
+              if (!Hls.isSupported()) {
+                if (video.canPlayType('application/vnd.apple.mpegurl')) {
+                  video.src = url;
+                } else {
+                  if (artPlayerRef.current) {
+                    artPlayerRef.current.notice.show =
+                      '当前浏览器不支持 HLS 播放';
+                  }
+                }
+                return;
+              }
+
               // ☁️ 新地址加载，重置 Worker 代理 / 第一方代理降级标记
               (video as any)._proxyFallbackDone = false;
               (video as any)._firstPartyProxyFallbackDone = false;
@@ -5037,22 +5057,22 @@ function PlayPageClient() {
                   },
                 },
 
-              /* HLS Loader：广告过滤（基于 hls.js 顺序加载设计） */
-              loader: blockAdEnabledRef.current
-                ? class extends OptimizedHlsLoader {
-                    constructor(config: any) {
-                      super({
-                        ...config,
-                        filterAds: true,
-                        enableDirectConnect: false,
-                        sourceKey: '',
-                        customAdFilterCode: customAdFilterCodeRef.current,
-                        currentSource: currentSourceRef.current,
-                      });
+                /* HLS Loader：广告过滤（基于 hls.js 顺序加载设计） */
+                loader: blockAdEnabledRef.current
+                  ? class extends OptimizedHlsLoader {
+                      constructor(config: any) {
+                        super({
+                          ...config,
+                          filterAds: true,
+                          enableDirectConnect: false,
+                          sourceKey: '',
+                          customAdFilterCode: customAdFilterCodeRef.current,
+                          currentSource: currentSourceRef.current,
+                        });
+                      }
                     }
-                  }
-                : Hls.DefaultConfig.loader,
-            });
+                  : Hls.DefaultConfig.loader,
+              });
 
               hls.loadSource(url);
               hls.attachMedia(video);
@@ -5159,7 +5179,8 @@ function PlayPageClient() {
                 // 特定 Referer/UA 或不返回 CORS 头，浏览器直连必然失败。
                 if (
                   !(video as any)._firstPartyProxyFallbackDone &&
-                  !isFirstPartyM3u8Proxy(activeUrl)
+                  !isFirstPartyM3u8Proxy(activeUrl) &&
+                  !activeUrl.includes('/api/emby/play/')
                 ) {
                   (video as any)._firstPartyProxyFallbackDone = true;
                   const proxiedUrl = applyFirstPartyM3u8Proxy(activeUrl);
@@ -6504,33 +6525,33 @@ function PlayPageClient() {
           requestWakeLock();
         }
 
-      // 监听播放状态变化，控制 Wake Lock
-      artPlayerRef.current.on('play', () => {
-        requestWakeLock();
-      });
+        // 监听播放状态变化，控制 Wake Lock
+        artPlayerRef.current.on('play', () => {
+          requestWakeLock();
+        });
 
-      artPlayerRef.current.on('pause', () => {
-        releaseWakeLock();
-        // 🔥 关键修复：暂停时也检查是否在片尾，避免保存错误的进度
-        const currentTime = artPlayerRef.current?.currentTime || 0;
-        const duration = artPlayerRef.current?.duration || 0;
-        const remainingTime = duration - currentTime;
-        const isNearEnd = duration > 0 && remainingTime < 180; // 最后3分钟
+        artPlayerRef.current.on('pause', () => {
+          releaseWakeLock();
+          // 🔥 关键修复：暂停时也检查是否在片尾，避免保存错误的进度
+          const currentTime = artPlayerRef.current?.currentTime || 0;
+          const duration = artPlayerRef.current?.duration || 0;
+          const remainingTime = duration - currentTime;
+          const isNearEnd = duration > 0 && remainingTime < 180; // 最后3分钟
 
-        if (!isNearEnd) {
-          saveCurrentPlayProgress();
+          if (!isNearEnd) {
+            saveCurrentPlayProgress();
+          }
+        });
+
+        // 如果播放器初始化时已经在播放状态，则请求 Wake Lock
+        if (artPlayerRef.current && !artPlayerRef.current.paused) {
+          requestWakeLock();
         }
-      });
 
-      // 如果播放器初始化时已经在播放状态，则请求 Wake Lock
-      if (artPlayerRef.current && !artPlayerRef.current.paused) {
-        requestWakeLock();
-      }
-
-      artPlayerRef.current.on('video:volumechange', () => {
-        lastVolumeRef.current = artPlayerRef.current.volume;
-      });
-      artPlayerRef.current.on('video:ratechange', () => {
+        artPlayerRef.current.on('video:volumechange', () => {
+          lastVolumeRef.current = artPlayerRef.current.volume;
+        });
+        artPlayerRef.current.on('video:ratechange', () => {
           // 🔥 修复：切换源/集数时，浏览器会重置 playbackRate 到 1.0 并触发 ratechange，
           // 此时保存会覆盖用户设置的倍速。跳过这个瞬态事件。
           if (isSourceSwitchingRef.current) {
@@ -6914,19 +6935,19 @@ function PlayPageClient() {
           }
         });
 
-      if (artPlayerRef.current?.video) {
-        ensureVideoSource(
-          artPlayerRef.current.video as HTMLVideoElement,
-          videoUrl
-        );
+        if (artPlayerRef.current?.video) {
+          ensureVideoSource(
+            artPlayerRef.current.video as HTMLVideoElement,
+            videoUrl,
+          );
+        }
+      } catch (err) {
+        console.error('创建播放器失败:', err);
+        // 重置集数切换标识
+        isEpisodeChangingRef.current = false;
+        setError('播放器初始化失败');
       }
-    } catch (err) {
-      console.error('创建播放器失败:', err);
-      // 重置集数切换标识
-      isEpisodeChangingRef.current = false;
-      setError('播放器初始化失败');
-    }
-  }; // 结束 initPlayer 函数
+    }; // 结束 initPlayer 函数
 
     // 动态导入 ArtPlayer 并初始化
     const loadAndInit = async () => {
