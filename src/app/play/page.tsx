@@ -4980,7 +4980,9 @@ function PlayPageClient() {
               // 根据 HLS.js 官方源码的最佳实践配置
               const hls = new Hls({
                 debug: false,
-                enableWorker: true,
+                // iOS Safari 已知 Web Worker + URL.createObjectURL(blob) 存在兼容问题
+                // 参考：https://github.com/video-dev/hls.js/issues/2064
+                enableWorker: !isIOSGlobal,
                 // iOS 17.1+ 优先使用 ManagedMediaSource 以获得更稳定的 MSE 体验
                 // 参考：https://developer.mozilla.org/en-US/docs/Web/API/ManagedMediaSource
                 preferManagedMediaSource: true,
@@ -6516,33 +6518,6 @@ function PlayPageClient() {
           }
         });
 
-        artPlayerRef.current.on('video:ended', () => {
-          releaseWakeLock();
-        });
-
-        // 如果播放器初始化时已经在播放状态，则请求 Wake Lock
-        if (artPlayerRef.current && !artPlayerRef.current.paused) {
-          requestWakeLock();
-        }
-
-        // 监听播放状态变化，控制 Wake Lock
-        artPlayerRef.current.on('play', () => {
-          requestWakeLock();
-        });
-
-        artPlayerRef.current.on('pause', () => {
-          releaseWakeLock();
-          // 🔥 关键修复：暂停时也检查是否在片尾，避免保存错误的进度
-          const currentTime = artPlayerRef.current?.currentTime || 0;
-          const duration = artPlayerRef.current?.duration || 0;
-          const remainingTime = duration - currentTime;
-          const isNearEnd = duration > 0 && remainingTime < 180; // 最后3分钟
-
-          if (!isNearEnd) {
-            saveCurrentPlayProgress();
-          }
-        });
-
         // 如果播放器初始化时已经在播放状态，则请求 Wake Lock
         if (artPlayerRef.current && !artPlayerRef.current.paused) {
           requestWakeLock();
@@ -6852,13 +6827,15 @@ function PlayPageClient() {
             return;
           }
 
-          // 非 m3u8 格式（走原生 <video src>）Worker 代理失败时，自动降级为直连原始地址
-          // m3u8 格式的降级在 customType.m3u8 的 Hls.Events.ERROR 处理里完成，此处跳过避免重复
-          if (!artPlayerRef.current._proxyFallbackDone) {
+          // ☁️ Worker 代理播放失败时，自动降级为直连原始地址
+          // hls.js 已接管时（video.hls 存在），降级在 customType.m3u8 的 Hls.Events.ERROR 里完成，此处跳过避免重复；
+          // 但 hls.js 没启动（如 type 未识别）时没有任何人会降级，必须在这里兜底
+          if (!artPlayerRef.current._proxyFallbackDone && !artPlayerRef.current.video?.hls) {
             const rawUrl = stripVideoPlayProxy(videoUrl);
-            if (rawUrl && !/\.m3u8(\?|#|$)/i.test(videoUrl)) {
+            if (rawUrl) {
               console.warn('Worker 代理播放错误，降级为直连:', rawUrl);
               artPlayerRef.current._proxyFallbackDone = true;
+              artPlayerRef.current.option.type = getArtPlayerType(rawUrl);
               artPlayerRef.current.switchUrl(rawUrl);
             }
           }
@@ -6920,18 +6897,6 @@ function PlayPageClient() {
           if (saveNow - lastSaveTimeRef.current > interval && !isNearEnd) {
             saveCurrentPlayProgress();
             lastSaveTimeRef.current = saveNow;
-          }
-        });
-
-        artPlayerRef.current.on('pause', () => {
-          // 关键修复：暂停时也检查是否在片尾，避免保存错误的进度
-          const currentTime = artPlayerRef.current?.currentTime || 0;
-          const duration = artPlayerRef.current?.duration || 0;
-          const remainingTime = duration - currentTime;
-          const isNearEnd = duration > 0 && remainingTime < 180; // 最后3分钟
-
-          if (!isNearEnd) {
-            saveCurrentPlayProgress();
           }
         });
 
